@@ -1,0 +1,35 @@
+## Interface: 16001, 11508
+## Title: gdfXp
+## Notes: Guide de leveling personnel (FR) - quetes + fleche TomTom
+## Notes-frFR: Guide de leveling personnel (FR) - quetes + fleche TomTom
+## Author: gdf
+## Version: 0.2.0
+## OptionalDeps: TomTom, QuestieDB, Questie
+## SavedVariablesPerCharacter: gdfXpChar
+
+ZoneMap.lua
+Core.lua
+Professions.lua
+Waypoints.lua
+UI.lua
+Patrouille.lua
+
+Guides\01_Humain_1-13.lua
+Guides\02_NainGnome_1-14.lua
+Guides\03_ElfeDeLaNuit_1-10.lua
+Guides\04_Skyborne.lua
+Guides\10_Alliance_11-20.lua
+Guides\12_Alliance_15-20_Est.lua
+Guides\20_Alliance_21-30.lua
+Guides\22_Alliance_23-40_Azeroth.lua
+Guides\24_Alliance_40-43_RiveClaire.lua
+Guides\25_Alliance_43-47_Tanaris_Feralas.lua
+Guides\26_Alliance_47-51_Hinterlands.lua
+Guides\27_Alliance_51-54_Tanaris_UnGoro.lua
+Guides\28_Alliance_54-57_Gangrebois_Berceau.lua
+Guides\29_Alliance_57-60_Maleterres.lua
+Guides\30_Metiers.lua
+Guides\40_Donjons.lua
+
+Fut.lua
+Init.lua
