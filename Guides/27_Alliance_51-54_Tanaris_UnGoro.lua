@@ -3,7 +3,9 @@
 --   52-53 : Cratere d'Un'Goro (Refuge des Marshal, cristaux, pylones, Torwa)
 --   53-54 : Azshara (Pointe de Talrendis, chaine Forever de Saria Fairmoon / Commander Truesong)
 --   puis Orneval -> Gangrebois.
--- Cartes : Tanaris 1446, Un'Goro 1449, Azshara 1447, Orneval 1440, Gangrebois 1448.
+--   Ajouts donjons : Cercle de pierre (Marvon), cocktail de Rhapsody, Gregan (Féralas), quêtes de
+--   classe du Temple englouti (druide, mage, voleur, démoniste).
+-- Cartes : Tanaris 1446, Un'Goro 1449, Azshara 1447, Orneval 1440, Gangrebois 1448, Féralas 1444.
 local _, gdf = ...
 
 gdf.RegisterGuide({
@@ -32,12 +34,17 @@ gdf.RegisterGuide({
     {e={{"accept",4504}}, t="Tran'rek : le goudron se récupère dans Un'Goro, gardez-la"},
     {e={{"accept",2605}}, t="Marin Noggenfogger"},
     {optional=true, e={{"accept",4496}}, t="Alchemist Pestlezugg (seulement si vous avez fait la chaîne de Darnassus)"},
+    {optional=true, e={{"turnin",4787},{"accept",3528}}, t="Yeh'kinya, port de Gentepression (est de Gadgetzan) : Œuf ancien. Sa suite se fait dans le Temple englouti (vers 56) et se rend ici : on reviendra après le temple"},
+    {optional=true, e={{"accept",4324}}, t="Yorba Screwspigot, à côté de Yeh'kinya : message pour les Steppes ardentes (Rochenoire, guide 59)"},
+    {optional=true, e={{"turnin",3445},{"accept",3444}}, go={{1446,52.7,45.9}}, t="Marvon Rivetseeker, au sud de Gadgetzan (53,46) : message d'Angelas, si pas encore rendu"},
+    {optional=true, e={{"turnin",3444},{"accept",3446},{"accept",3447}}, go={{1446,52.7,45.9}}, t="Marvon Rivetseeker (53,46) : Cercle de pierre. Ses deux suites se font dans le Temple englouti (vers 56)"},
     {optional=true, e={{"accept",3161}}, t="Marvon Rivetseeker, au sud de Gadgetzan (facultatif : 30 ornements à déterrer)"},
     {optional=true, e={{"complete",3161}}, t="Ornements de Gahz'ridian autour du site de fouilles de Marvon (portez le casque détecteur)"},
     {optional=true, e={{"turnin",3161}}},
     {optional=true, e={{"complete",10}}, t="Matériel de Scrimshank, au sud-est"},
     {e={{"complete",5863}}, t="Complexe Dunemaul (centre-ouest) : Brutes, Exécuteurs et Gor'marok le Ravageur (dans la cour)"},
     {e={{"complete",3362},{"complete",2605}}, t="Vallée des Thistleshrub (sud-ouest) : Thistleshrubs + Glande de rosée sur les Collecteurs de rosée"},
+    {isOnQuest={1452}, e={{"text"}}, t="Cocktail de Rhapsody : 3 gésiers de roc sur les rocs de Tanaris (rocs au nord, 35-59, 25-37 ; rocs ardents au sud-ouest, 29-42, 55-75). Validez quand c'est fait"},
     {t="Les quêtes de Tanaris seront rendues au retour d'Un'Goro (pierre de foyer). Ignorez Tooga (escorte longue).", e={{"text"}}},
     {e={{"xp",52}}, t="Montez au niveau 52 si nécessaire (Thistleshrubs)"},
     {t="Descendez dans le Cratère d'Un'Goro par le chemin à l'ouest de la vallée des Thistleshrub", e={{"zone",1449}}},
@@ -51,6 +58,7 @@ gdf.RegisterGuide({
   steps = {
     -- entrée sud-est : Torwa Pathfinder
     {e={{"accept",4289},{"accept",4290}}, t="Torwa Pathfinder, à l'entrée du cratère"},
+    {cond="Druid", optional=true, e={{"accept",9052}}, t="Torwa Pathfinder : quête de classe pour le Temple englouti (poison de pétales sanglants)"},
     {optional=true, e={{"accept",87492}}, t="Torwa Pathfinder"},
     {optional=true, e={{"complete",87492}}, t="Cristal bleu endommagé, tout près à l'ouest"},
     {optional=true, e={{"turnin",87492}}},
@@ -61,6 +69,7 @@ gdf.RegisterGuide({
     {e={{"turnin",4291}}},
     {optional=true, e={{"accept",4292}}, t="Torwa : Lar'korwi (niv. 56) se fera plus tard à l'est"},
     {t="Montez au nord jusqu'au Refuge des Marshal. Ramassez les cristaux de couleur sur votre chemin.", go={{1449,44.0,8.5}}},
+    {e={{"fp","Refuge des Marshal"}}, go={{1449,45.2,5.8}}, t="Point de vol du Refuge des Marshal (Gryfe)"},
     -- Refuge des Marshal
     {optional=true, e={{"turnin",3845},{"accept",3908}}, t="Linken. 3908 se rend au Berceau-de-l'Hiver : gardez-la"},
     {optional=true, e={{"turnin",3884}}, t="Williden Marshal (journal trouvé sur un diablosaure/stégodon)"},
@@ -88,6 +97,10 @@ gdf.RegisterGuide({
     {e={{"complete",3883}}, t="Ruche de Gorishi (sud) : utilisez la fiole sur une couveuse"},
     {optional=true, e={{"complete",4496}}, t="Glande odorante de Gorishi (ruche) + 5 tas de terre d'Un'Goro"},
     {e={{"complete",3882}}, t="Os de dinosaures : stégodons et os au sol, au sud-ouest"},
+    {cond="Druid", optional=true, e={{"complete",9052}}, t="Druide : capuchons sanglants sur les pousses de pétales sanglants et dards sur les guêpes Gorishi (ruche, 43-55, 74-87)"},
+    {cond="Druid", optional=true, e={{"turnin",9052},{"accept",9051}}, go={{1449,71.6,76.0}}, t="Druide : retour chez Torwa Pathfinder"},
+    {cond="Druid", optional=true, e={{"complete",9051}}, t="Piquez un diablosaure avec la barbe (inutile de le tuer), puis revenez"},
+    {cond="Druid", optional=true, e={{"turnin",9051},{"accept",9053}}, t="Torwa Pathfinder : le meilleur ingrédient est dans le Temple englouti"},
     {e={{"accept",974}}, t="Krakle, à l'ouest du cratère"},
     {e={{"complete",974}}, t="Point chaud au sommet de la crête de la Plume de feu (centre)"},
     {optional=true, e={{"complete",4501}}, t="Pterrordax et Pterrordax frénétiques autour de la crête"},
@@ -101,7 +114,8 @@ gdf.RegisterGuide({
     {e={{"turnin",3883}}},
     {e={{"turnin",3882}}},
     {e={{"turnin",4503}}},
-    {e={{"turnin",4141}}, t="Muigin (la suite part à Féralas : ignorez-la)"},
+    {e={{"turnin",4141}}, t="Muigin"},
+    {optional=true, e={{"accept",4142}}, t="Muigin : pétale pour Gregan Brewspewer (Féralas). Sa suite se fait dans le Temple englouti"},
     {e={{"complete",4284}}, t="Finissez les cristaux (petits amas colorés au sol, partout dans le cratère)"},
     {e={{"turnin",4284}}, t="J.D. Collie"},
     {e={{"accept",4285},{"accept",4287},{"accept",4288}}, t="J.D. Collie : les trois pylônes"},
@@ -119,7 +133,10 @@ gdf.RegisterGuide({
     {e={{"turnin",3362},{"turnin",4504}}, t="Tran'rek"},
     {e={{"turnin",2605}}, t="Marin Noggenfogger (la suite demande une fleur des Hinterlands : ignorez-la)"},
     {optional=true, e={{"turnin",4496}}, t="Alchemist Pestlezugg"},
-    {e={{"fly","Astranaar"}}, t="Vol de Gadgetzan vers Astranaar (Orneval)"},
+    {isOnQuest={4142,1452}, e={{"fly","Thalanaar"}}, t="Petit détour en Féralas (Gregan et cocktail de Rhapsody) : vol vers Thalanaar"},
+    {optional=true, e={{"turnin",4142},{"accept",4143}}, go={{1444,45.1,25.6}}, t="Gregan Brewspewer (45,26), au nord de la Féralas, à cheval vers l'ouest depuis Thalanaar : brume d'Atal'ai, dans le Temple englouti"},
+    {isOnQuest={1452}, e={{"text"}}, t="Cocktail de Rhapsody : 3 foies d'ours Ironfur (patriarches Ironfur) et 3 foies de Groddoc (tonnerres Groddoc), juste autour de Gregan (38-51, 8-37). Validez quand c'est fait"},
+    {e={{"fly","Astranaar"}}, t="Vol vers Astranaar (Orneval)"},
     {t="Partez à l'est par la route d'Orneval (Chant-des-Forêts) jusqu'en Azshara", e={{"zone",1447}}},
   },
 })
@@ -139,6 +156,8 @@ gdf.RegisterGuide({
     {optional=true, e={{"complete",88857}}},
     {e={{"complete",89001}}, t="Coureurs et Cerfs Mousseboucs, en remontant vers le nord"},
     {e={{"complete",88807}}, t="Guerriers et Hurleuses Spitelash, ruines d'Eldarath (centre-ouest)"},
+    {cond="Mage", optional=true, e={{"turnin",8250}}, go={{1447,28.1,50.1}}, t="Mage : Sanath Lim-yo (28,50), au pied de la tour de l'archimage Xylem"},
+    {cond="Mage", optional=true, e={{"accept",8251}}, go={{1447,29.2,40.2}}, t="Mage : Archmage Xylem, en haut de sa tour (Sanath vous y téléporte) : poussière scintillante"},
     {t="Retour à la Pointe de Talrendis", go={{1447,12.2,78.0}}},
     {e={{"turnin",88807}}, t="Commander Truesong"},
     {optional=true, e={{"turnin",88857}}},
@@ -158,6 +177,9 @@ gdf.RegisterGuide({
     {e={{"accept",3601}}, t="Kim'jael, au nord"},
     {e={{"complete",3601}}, t="Camp de base thalassien : boussole, lunette, poulet empaillé et Wizzlegoober"},
     {e={{"complete",86746}}, t="Satyres, Filous et Invocateurs infernaux Legashi (nord-est)"},
+    {cond="Warlock", isOnQuest={8419}, e={{"text"}}, t="Démoniste : gardez 2 étoffes gangrenées sur ces satyres Legashi (pour Impsy, Gangrebois). Validez quand c'est fait"},
+    {cond="Mage", optional=true, e={{"complete",8251}}, t="Mage : poussière scintillante sur les elfes de sang du camp de base thalassien (55-59, 25-31)"},
+    {cond="Rogue", optional=true, e={{"complete",8234}}, t="Voleur : sac azur scellé sur les chamans Timbermaw (38-48, 18-32), au nord-ouest"},
     {e={{"turnin",3601},{"accept",5534}}, t="Kim'jael"},
     {e={{"turnin",86746}}, t="Ekkal"},
     {e={{"complete",89037}}, t="Razorgill (murloc), près de la tour d'Eldara (côte est)"},
@@ -168,6 +190,13 @@ gdf.RegisterGuide({
     {e={{"turnin",89038},{"accept",89053}}, t="Saria Fairmoon"},
     {e={{"turnin",89053},{"accept",89470}}, t="Sac de Saria"},
     {e={{"turnin",5534}}, t="Kim'jael"},
+    {cond="Mage", optional=true, e={{"turnin",8251},{"accept",8252}}, go={{1447,29.2,40.2}}, t="Mage : Archmage Xylem (tour, 29,40) : corail enchanté"},
+    {cond="Rogue", optional=true, e={{"turnin",8234},{"accept",8235}}, go={{1447,29.2,40.2}}, t="Voleur : Archmage Xylem (tour, 29,40 ; Sanath Lim-yo vous téléporte en haut) : fragments codés"},
+    {cond="Mage", optional=true, e={{"complete",8252}}, t="Mage : corail enchanté sur les sirènes Spitelash (ruines d'Eldarath et côte est)"},
+    {cond="Rogue", optional=true, e={{"complete",8235}}, t="Voleur : fragments codés sur les limons des forêts, un peu partout dans la zone"},
+    {cond="Mage", optional=true, e={{"turnin",8252},{"accept",8253}}, go={{1447,29.2,40.2}}, t="Mage : Archmage Xylem : Morphaz, dans le Temple englouti"},
+    {cond="Rogue", optional=true, e={{"turnin",8235},{"accept",8236}}, go={{1447,29.2,40.2}}, t="Voleur : Archmage Xylem : la clé azur, dans le Temple englouti (à rendre à Ravenholdt)"},
+    {optional=true, e={{"accept",92069}}, go={{1447,42.4,42.6}}, t="Ogtinc, au sommet des falaises au nord-est des ruines d'Eldarath (42,43) : quête du Fort de Noiregueule (donjon 55-60, Azshara), à faire à 60"},
     {t="Retour à la Pointe de Talrendis", go={{1447,12.2,78.0}}},
     {e={{"turnin",89470},{"turnin",88809},{"turnin",88812}}, t="Commander Truesong"},
     {e={{"accept",88813}}, t="Commander Truesong"},

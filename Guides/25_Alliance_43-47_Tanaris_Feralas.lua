@@ -3,7 +3,9 @@
 --           (Steamwheedle Port), Tanaris : Gadgetzan, Wastewander, pirates de la crique du Gréement perdu.
 --           Les chaines 48+ de Tanaris sont laissees au guide "51-52 Tanaris".
 --   45-47 : Mille pointes a pied -> Thalanaar -> Feralas (Fort Plumelune / Feathermoon).
---   Sortie : pierre de foyer Gadgetzan -> bateau vers la Rive claire -> vol Austrivage -> Hinterlands.
+--   47-48 : Desolace (quetes de Maraudon) + donjon Maraudon.
+--   48    : pierre de foyer Gadgetzan, Zul'Farrak -> bateau vers la Rive claire -> vol Austrivage
+--           -> Dalaran -> Hinterlands.
 -- Cartes : Tanaris 1446, Mille pointes 1441, Feralas 1444, Rive claire 2548, Contreforts 1424, Hinterlands 1425.
 local _, gdf = ...
 
@@ -26,6 +28,9 @@ gdf.RegisterGuide({
     {e={{"accept",1690}}, t="Chief Engineer Bilgewhizzle"},
     {e={{"accept",1707}}, t="Spigot Operator Luglunket"},
     {e={{"accept",992}}, t="Senior Surveyor Fizzledowser"},
+    {optional=true, e={{"accept",2768}}, t="Chief Engineer Bilgewhizzle : baguette divino-matique (Zul'Farrak, au retour de Féralas)"},
+    {optional=true, e={{"accept",2865}}, t="Tran'rek : carapaces de scarabée intactes (Zul'Farrak)"},
+    {optional=true, e={{"accept",3042}}, t="Trenton Lighthammer : trempe de troll (Zul'Farrak)"},
     {optional=true, e={{"accept",97536}}, t="Jhordy Lapforge : caisse de déchets radioactifs"},
     {optional=true, e={{"turnin",95312},{"accept",95321}}, t="Fizbuz Mithril"},
     {optional=true, e={{"accept",2781}}, t="Affiche « Avis de recherche » à Gadgetzan (Caliph Scorpidsting) : facultative"},
@@ -58,8 +63,10 @@ gdf.RegisterGuide({
     {optional=true, e={{"turnin",95321}}},
     {optional=true, e={{"accept",95472}}, t="Tazzik : à rendre à Friz (Port-Poudremèche) à la fin de Féralas, gardez-la"},
     {e={{"xp",45}}, t="Montez au niveau 45 si nécessaire (pirates)"},
-    {t="Donjon conseillé : Zul'Farrak, à l'ouest de Tanaris (onglet Donjons)", e={{"text"}}},
+    {t="Zul'Farrak se fera au retour de Féralas (vers 47), quand Yeh'kinya aura donné la suite des esprits de hurleurs. Gardez les quêtes de Gadgetzan", e={{"text"}}},
     {label="depart_tanaris", t="Au nord de Gadgetzan, prenez la route vers les Mille pointes (Hauts-fonds miroitants)", e={{"zone",1441}}},
+    {optional=true, e={{"turnin",2769}}, go={{1441,78.1,77.1}}, t="Wizzle Brassbolts, piste de course des Hauts-fonds miroitants (78,77), sur la route"},
+    {optional=true, e={{"accept",2770}}, go={{1441,78.1,77.1}}, t="Wizzle Brassbolts : écaille de Gahz'rilla, dans Zul'Farrak (au retour de Féralas)"},
     {t="Traversez le canyon vers l'ouest par la route du bas (évitez Freewind Post, Horde) jusqu'à Thalanaar (Féralas)", e={{"zone",1444}}},
   },
 })
@@ -110,7 +117,7 @@ gdf.RegisterGuide({
 gdf.RegisterGuide({
   group = "gdfXp Alliance 40-50",
   name = "46-47 Feralas : l'Est",
-  next = "47-49 Les Hinterlands",
+  next = "47-48 Désolace : Maraudon",
   steps = {
     {e={{"fly","Thalanaar"}}, t="Vol vers Thalanaar"},
     {e={{"turnin",4131},{"accept",4135}}, t="Sacs à dos en cuir dans le camp des gnolls Woodpaw, à l'ouest de Thalanaar. Prenez aussi le colis non livré (quête pour Thalanaar)"},
@@ -123,14 +130,55 @@ gdf.RegisterGuide({
     {optional=true, e={{"accept",4267}}, t="Suite à rendre à Darnassus (gardez-la pour un passage là-bas)"},
     {optional=true, e={{"turnin",92858}}, t="Latronicus Moonspear"},
     {optional=true, e={{"accept",2870}}, t="Latronicus Moonspear"},
+    {optional=true, e={{"accept",3445}}, t="Angelas Moonbreeze : message pour Marvon Rivetseeker (Tanaris), à rendre au retour à Tanaris (48)"},
     {optional=true, e={{"complete",2870}}, t="Lord Shalzaru, grotte de l'Île de l'effroi (au sud de Sardor), niveau 47 : prudence"},
     {optional=true, e={{"turnin",2870},{"accept",2871}}},
     {optional=true, e={{"turnin",2871}}, t="Vestia Moonspear"},
     {e={{"xp",47}}, t="Montez au niveau 47 si nécessaire (Hatecrest, Gordunni, yétis)"},
+    {t="Bateau de Feathermoon vers la côte (quai à l'est de l'île), puis route du nord le long de la Côte oubliée jusqu'en Désolace", e={{"zone",1443}}},
+  },
+})
+
+gdf.RegisterGuide({
+  group = "gdfXp Alliance 40-50",
+  name = "47-48 Désolace : Maraudon",
+  next = "48 Tanaris : Zul'Farrak",
+  steps = {
+    {optional=true, e={{"accept",7067}}, go={{1443,50.4,86.7}}, t="Centaur Pariah (50,87), juste à l'entrée sud de la Désolace : Amulette d'union (Maraudon)"},
+    {optional=true, e={{"accept",7028}}, go={{1443,62.2,39.6}}, t="Willow (62,40), en remontant vers le nord : sculptures de cristal théradrique (Maraudon)"},
+    {t="Pic de Nijel (Nijel's Point), tout au nord", go={{1443,66.5,8.0}}},
+    {e={{"fp","Pic de Nijel"}}, go={{1443,64.7,10.5}}, t="Point de vol du Pic de Nijel"},
+    {optional=true, e={{"accept",7041}}, go={{1443,68.5,8.9}}, t="Talendria (68,9) : corruption de Langue-de-vipère (Maraudon)"},
+    {optional=true, e={{"accept",7065}}, go={{1443,63.8,10.7}}, t="Keeper Marandis (64,11) : princesse Theradras (Maraudon)"},
+    {optional=true, e={{"turnin",93464}}, go={{1443,38.9,27.2}}, t="Azore Aldamort, Ethel Rethor (39,27), en redescendant vers le sud-ouest (message de Magtoor)"},
+    {optional=true, e={{"accept",7044}}, go={{1443,31.9,63.8}}, t="Cavindra (32,64), devant l'entrée orange de Maraudon : légendes de Maraudon"},
+    {t="Donjon : Maraudon (29,62), dans la vallée des Lances. Onglet Donjons > Maraudon (le bouton Retour vous ramène ici). Quêtes prêtes : Amulette d'union, sculptures de Willow, Langue-de-vipère, Theradras, légendes de Maraudon (puis le Sceptre de Celebras et la Graine de vie, données dans le donjon). Sans groupe, passez à l'étape suivante", go={{1443,29.1,62.5}}, e={{"text"}}},
+    {optional=true, e={{"turnin",7067}}, go={{1443,50.4,86.7}}, t="Centaur Pariah (50,87)"},
+    {optional=true, e={{"turnin",7028}}, go={{1443,62.2,39.6}}, t="Willow (62,40)"},
+    {optional=true, e={{"turnin",7041}}, go={{1443,68.5,8.9}}, t="Talendria, Pic de Nijel"},
+    {optional=true, e={{"turnin",7065}}, go={{1443,63.8,10.7}}, t="Keeper Marandis, Pic de Nijel"},
+    {t="La Graine de vie (Maraudon) se rend à Remulos, à Reflet-de-Lune : on y passe par la Hold de Grumegueule vers 56. Gardez-la", e={{"text"}}, isOnQuest={7066}},
+    {e={{"xp",48}}, t="Montez au niveau 48 si nécessaire"},
+  },
+})
+
+gdf.RegisterGuide({
+  group = "gdfXp Alliance 40-50",
+  name = "48 Tanaris : Zul'Farrak",
+  next = "47-49 Les Hinterlands",
+  steps = {
     {e={{"hs","Gadgetzan"}}, t="Pierre de foyer vers Gadgetzan"},
     {t="Port de Gentepression (à l'est)", go={{1446,67.0,23.0}}},
-    {e={{"turnin",3520}}, t="Yeh'kinya (la suite mène à Zul'Farrak : facultative)"},
+    {e={{"turnin",3520}}, t="Yeh'kinya"},
+    {optional=true, e={{"accept",3527}}, t="Yeh'kinya : tablettes de Mosh'aru, dans Zul'Farrak"},
+    {optional=true, e={{"turnin",3445},{"accept",3444}}, go={{1446,52.7,45.9}}, t="Marvon Rivetseeker, au sud de Gadgetzan (53,46) : message d'Angelas. Le Cercle de pierre est à Cabestan (on y passe vers 51)"},
+    {t="Donjon : Zul'Farrak, au nord-ouest de Tanaris (39,20). Onglet Donjons > Zul'Farrak (le bouton Retour vous ramène ici). Quêtes prêtes : baguette divino-matique, carapaces de scarabée, trempe de troll, écaille de Gahz'rilla, tête du sorcier-docteur (Dalaran), prophétie de Mosh'aru. Sans groupe, passez à l'étape suivante", e={{"text"}}},
+    {optional=true, e={{"turnin",2768}}, t="Chief Engineer Bilgewhizzle (Gadgetzan)"},
+    {optional=true, e={{"turnin",2865}}, t="Tran'rek (Gadgetzan)"},
+    {optional=true, e={{"turnin",3042}}, t="Trenton Lighthammer (Gadgetzan)"},
     {optional=true, e={{"accept",95144}}, t="Si vous passez à l'auberge de Gadgetzan : caisse pour Friz (Port-Poudremèche)"},
+    {optional=true, e={{"turnin",3527},{"accept",4787}}, t="Yeh'kinya, port de Gentepression : l'Œuf ancien est dans les Hinterlands (prochaine zone), gardez la quête"},
+    {optional=true, isQuestComplete={2770}, e={{"turnin",2770}}, go={{1441,78.1,77.1}}, t="Wizzle Brassbolts, Hauts-fonds miroitants (78,77) : à cheval au nord de Gadgetzan, puis revenez au port"},
     {t="Bateau vers Port-Poudremèche (La Rive claire)", e={{"zone",2548}}, go={{1446,67.6,23.1}}},
     {optional=true, e={{"turnin",95472}}, t="Friz Frazzlespark"},
     {optional=true, e={{"turnin",95144}}, t="Friz Frazzlespark"},
@@ -139,6 +187,10 @@ gdf.RegisterGuide({
     {optional=true, e={{"turnin",525}}, t="Magistrate Maleb (mairie d'Austrivage) : lettre déchiffrée"},
     {optional=true, isQuestComplete={512}, e={{"turnin",512}}, t="Magistrate Maleb"},
     {optional=true, e={{"turnin",661}}, t="Phin Odelic (Austrivage)"},
+    {t="Détour par Dalaran (Montagnes d'Alterac, au nord-ouest d'Austrivage) : quêtes de donjon à rendre et à prendre", e={{"zone",1416}}},
+    {optional=true, e={{"turnin",96770}}, go={{1416,15.3,73.9}}, t="Archmage Lan'dalock (15,74) : tête de Zum'rah"},
+    {optional=true, e={{"accept",96772}}, go={{1416,15.3,73.9}}, t="Archmage Lan'dalock : journal du dragon, dans la Prison d'Alcaz (Marécage d'Âprefange, vers 51)"},
+    {optional=true, e={{"turnin",96771}}, go={{1416,17.8,66.0}}, t="Ranath Nightstride, auberge de Dalaran (18,66)"},
     {t="Route du nord puis de l'est (après Moulin-de-Tarren) vers les Hinterlands ; Nid-de-l'Aigle est à l'ouest de la zone", e={{"zone",1425}}},
   },
 })

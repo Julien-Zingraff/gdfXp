@@ -1,6 +1,6 @@
 -- gdfXp - alerte quand une cible qui patrouille (liste « A surveiller ») est en vue
 -- On regarde les barres de noms qui apparaissent, la cible et le PNJ sous la souris :
--- si c'est le PNJ d'une quete surveillee, message d'alerte + son + crane sur sa tete.
+-- si c'est le PNJ d'une quete surveillee, message d'alerte + son.
 local _, gdf = ...
 
 local lastAlert = {}
@@ -25,8 +25,8 @@ local function alert(unit, q, e)
   end)
   gdf.Print(msg)
   pcall(PlaySound, (SOUNDKIT and SOUNDKIT.RAID_WARNING) or 8959, "Master")
-  -- crane sur la cible pour la retrouver (si personne ne l'a deja marquee)
-  if GetRaidTargetIndex and not GetRaidTargetIndex(unit) then pcall(SetRaidTarget, unit, 8) end
+  -- pas de marquage automatique (SetRaidTarget) : appele hors d'un clic du joueur,
+  -- le jeu le bloque et affiche un avertissement « action contraire aux regles »
 end
 
 local function check(unit)

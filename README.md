@@ -42,7 +42,7 @@ Changer de guide (liste Zones/Donjons, « Retour ») reprend à la dernière ét
 
 **PNJ qui patrouillent** : le guide ne vous fait pas attendre une cible qui se déplace (ex. Courrière
 réprouvée en Arathi). Elle passe dans la liste « À surveiller » et vous continuez le guide. Quand elle
-apparaît (barre de nom ennemie, touche V ; cible ; souris), une alerte sonne et un crâne est posé sur elle.
+apparaît (barre de nom ennemie, touche V ; cible ; souris), une alerte s'affiche et sonne.
 Une fois tuée, le guide fait un détour pour rendre la quête puis revient. Si elle n'a pas été vue au
 moment de quitter la zone, le guide propose de la chasser (`>` pour abandonner).
 
