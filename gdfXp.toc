@@ -3,7 +3,7 @@
 ## Notes: Guide de leveling personnel (FR) - quetes + fleche TomTom
 ## Notes-frFR: Guide de leveling personnel (FR) - quetes + fleche TomTom
 ## Author: gdf
-## Version: 0.3.0
+## Version: 0.4.0
 ## OptionalDeps: TomTom, QuestieDB, Questie
 ## SavedVariablesPerCharacter: gdfXpChar
 

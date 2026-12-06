@@ -114,6 +114,7 @@ gdf.RegisterGuide({
   steps = {
     {t="Retour aux Terres ingrates par la route du sud : fouilles d'Uldaman, au nord-ouest de la zone", go={{1418,44.3,12.0}}},
     {t="Donjon : Uldaman. Entrée au fond de la grotte des fouilles (44,12). Choisissez Uldaman dans l'onglet Donjons : le bouton Retour vous ramène ici. Quêtes prêtes : Les nains perdus, La salle cachée (dans le donjon), Trésors de Krom, Pierres de pouvoir, Tablettes de volonté, Retour à Uldaman (collier), Disques de platine (dans le donjon). Sans groupe, passez à l'étape suivante", e={{"text"}}},
+    {optional=true, e={{"turnin",2201},{"accept",2204}}, go={{1418,44.3,12.0}}, t="Si vous avez les 3 gemmes du collier : utilisez la Fiole de divination (Phial of Scrying) n'importe où, le bol de Talvash apparaît à côté de vous. Rendez « Trouver les gemmes » et prenez « Restaurer le collier » (la source d'énergie tombe sur Archaedas, dernier boss d'Uldaman). Inutile de retourner dans le donjon"},
     {optional=true, e={{"turnin",2418}}, go={{1418,42.4,52.9}}, t="Rigglefuzz (42,53)"},
     {e={{"turnin",709}}, go={{1418,51.4,76.9}}, t="Theldurin the Lost (51,77)"},
     {optional=true, e={{"accept",727}}, t="Theldurin : sceau à porter à Forgefer (simple message)"},
@@ -125,7 +126,6 @@ gdf.RegisterGuide({
     {optional=true, e={{"turnin",2279}}, t="High Explorer Magellas (70,19)"},
     {optional=true, e={{"turnin",727}}, t="Gerrig Bonegrip, Caverne abandonnée (51,6)"},
     {optional=true, e={{"turnin",2198}}, t="Talvash del Kissel, Quartier mystique (36,4) : si le collier est tombé pendant le donjon"},
-    {optional=true, e={{"turnin",2201}}, t="Talvash del Kissel"},
     {optional=true, e={{"turnin",2204}}, t="Talvash del Kissel"},
     {e={{"fly","Austrivage"}}, t="Vol vers Austrivage (Contreforts de Hautebrande) : deux quêtes de donjon à prendre à Dalaran"},
     {t="Route du nord-ouest d'Austrivage vers Dalaran (Montagnes d'Alterac, coin sud-ouest)", e={{"zone",1416}}},
